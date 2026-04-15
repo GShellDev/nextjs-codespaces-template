@@ -64,6 +64,7 @@ Este projeto suporta [Dev Containers](https://containers.dev/) e [GitHub Codespa
 O projeto inclui configuração `.devcontainer` para usar com VSCode:
 
 **Requisitos:**
+
 - [VSCode](https://code.visualstudio.com/)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop)
 - Extensão [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
@@ -92,6 +93,7 @@ Execute o projeto diretamente no navegador usando GitHub Codespaces:
 6. Clique no botão de `Ports` e abra a porta `3000` para visualizar a aplicação
 
 **Configuração automática:**
+
 - Todo o ambiente é criado automaticamente baseado no `.devcontainer`
 - Não necessita instalação local de ferramentas
 - Disponível diretamente no navegador
@@ -105,6 +107,7 @@ Execute o projeto diretamente no navegador usando GitHub Codespaces:
 Por ser um ambiente isolado, o Devcontainer não herda suas configurações locais de Git.
 
 Configure seu nome e email antes de realizar commits:
+
 ```bash
 git config --global user.name "Seu Nome"
 git config --global user.email "seu@email.com"
@@ -163,24 +166,24 @@ src/
 
 ## ⚙️ Scripts Disponíveis
 
-| Comando | Descrição |
-|---------|-----------|
-| `npm run dev` | Inicia servidor de desenvolvimento na porta 3000 |
-| `npm run build` | Compila para produção |
-| `npm run start` | Inicia servidor de produção |
-| `npm run lint` | Executa análise de código com ESLint |
+| Comando         | Descrição                                        |
+| --------------- | ------------------------------------------------ |
+| `npm run dev`   | Inicia servidor de desenvolvimento na porta 3000 |
+| `npm run build` | Compila para produção                            |
+| `npm run start` | Inicia servidor de produção                      |
+| `npm run lint`  | Executa análise de código com ESLint             |
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-| Tecnologia | Versão | Propósito |
-|-----------|--------|----------|
-| [Next.js](https://nextjs.org) | 16.1.6 | Framework React |
-| [React](https://react.dev) | 19.2.3 | Biblioteca UI |
-| [TypeScript](https://www.typescriptlang.org) | 5.x | Type safety |
-| [Tailwind CSS](https://tailwindcss.com) | 4.x | Styling |
-| [ESLint](https://eslint.org) | 9.x | Linting |
+| Tecnologia                                   | Versão | Propósito       |
+| -------------------------------------------- | ------ | --------------- |
+| [Next.js](https://nextjs.org)                | 16.1.6 | Framework React |
+| [React](https://react.dev)                   | 19.2.3 | Biblioteca UI   |
+| [TypeScript](https://www.typescriptlang.org) | 5.x    | Type safety     |
+| [Tailwind CSS](https://tailwindcss.com)      | 4.x    | Styling         |
+| [ESLint](https://eslint.org)                 | 9.x    | Linting         |
 
 ---
 
@@ -192,12 +195,12 @@ O projeto está configurado com `tsconfig.json`. Ajuste conforme necessário:
 
 ```json
 {
-  "compilerOptions": {
-    "target": "ES2020",
-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "strict": true,
-    "jsx": "react-jsx"
-  }
+    "compilerOptions": {
+        "target": "ES2020",
+        "lib": ["ES2020", "DOM", "DOM.Iterable"],
+        "strict": true,
+        "jsx": "react-jsx"
+    }
 }
 ```
 
@@ -257,7 +260,7 @@ Please ensure your code follows the project's ESLint rules and is properly typed
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a MIT License - veja o arquivo `LICENSE` para detalhes.
+Este projeto está licenciado sob a MIT License - veja o arquivo [`LICENSE`](LICENSE) para detalhes.
 
 ---
 
@@ -274,4 +277,3 @@ Se encontrar problemas ou tiver dúvidas:
 ## 📞 Contato
 
 Desenvolvido com ❤️ por [GShellDev™](https://github.com/gshelldev)
-

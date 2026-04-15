@@ -1,49 +1,109 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bullseye",
-  "hostRequirements": {
-    "cpus": 4
-  },
-  "updateContentCommand": "pnpm install && pnpm build",
-  "features": {
-    "ghcr.io/devcontainers/features/git-lfs:1": { "autoPull": false },
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/mikaello/devcontainer-features/modern-shell-utils:2.0.0": {},
-    "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
-    "ghcr.io/devcontainers-extra/features/fzf:1": {},
-    "ghcr.io/eitsupi/devcontainer-features/jq-likes:2": {},
-    "ghcr.io/devcontainers-extra/features/zsh-plugins:0": {
-      "plugins": "sudo python docker zsh-interactive-cd zsh-navigation-tools"
-    }
-  },
-  "postAttachCommand": {
-    "server": "pnpm dev"
-  },
-  "customizations": {
-    "codespaces": {
-      "openFiles": ["src/app/lauout.tsx"]
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "name": "NextJS Codespaces",
+  "remoteUser": "vscode",
+  "privileged": true,
+  "mounts": [
+    {
+      "source": "${localEnv:HOME}/.gitconfig",
+      "target": "/home/vscode/.gitconfig",
+      "type": "bind"
     },
-    "vscode": {
-      "extensions": [
-        "bradlc.vscode-tailwindcss",
-        "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint",
-        "formulahendry.auto-rename-tag",
-        "redhat.vscode-yaml",
-        "PKief.material-icon-theme",
-        "miguelsolorio.fluent-icons",
-        "ms-azuretools.vscode-containers"
-      ],
-      "settings": {
-        "workbench.iconTheme": "material-icon-theme",
-        "workbench.productIconTheme": "fluent-icons"
-      }
+    {
+      "source": "${localEnv:HOME}/.config/gh",
+      "target": "/home/vscode/.config/gh",
+      "type": "bind"
+    },
+    {
+      "source": "devenv-pnpm-store",
+      "target": "/home/vscode/.pnpm-store",
+      "type": "volume"
+    }
+  ],
+  "runArgs": ["--cap-add=SYS_PTRACE", "--network=host", "--hostname=localhost"],
+  "features": {
+    "./features/vercel": {
+      "version": "latest",
+      "installVercelCLI": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "nvmVersion": "latest",
+      "pnpmVersion": "10.28.2"
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "ppa": false,
+      "version": "latest"
+    },
+    "ghcr.io/nils-geistmann/devcontainers-features/zsh:0": {
+      "version": "latest",
+      "defaultUser": "vscode",
+      "plugins": "git npm yarn docker"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "username": "vscode",
+      "installOhMyZsh": true,
+      "upgradePackages": true,
+      "installOhMyZshConfig": true,
+      "configureZshAsDefaultShell": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest",
+      "extensions": ["nektos/gh-act"],
+      "installDirectlyFromGitHubRelease": true
     }
   },
+  "appPort": 3000,
+  "forwardPorts": [9229, 3000],
   "portsAttributes": {
+    "9229": {
+      "label": "Node.js Debugger (Main Process)",
+      "onAutoForward": "silent"
+    },
     "3000": {
-      "label": "Application",
+      "label": "Next Server",
       "onAutoForward": "notify"
     }
   },
-  "forwardPorts": [3000]
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "dsznajder.es7-react-js-snippets",
+        "ms-vscode.js-debug",
+        "eamodio.gitlens",
+        "usernamehw.errorlens",
+        "christian-kohler.path-intellisense",
+        "editorconfig.editorconfig",
+        "redhat.vscode-yaml",
+        "bradlc.vscode-tailwindcss",
+        "ms-azuretools.vscode-docker",
+        "docker.docker"
+      ],
+      "settings": {
+        "ts.tsdk": "${containerWorkspaceFolder}/node_modules/typescript/lib",
+        "ts.enablePromptUseWorkspaceTsdk": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "npm.packageManager": "pnpm",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/dist/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/dist": true
+        }
+      }
+    }
+  },
+  "postAttachCommand": {
+    "welcomeMessage": "echo 'Welcome to your NextJS development container!'",
+    "systemInfo": "neowofetch"
+  },
+  "postStartCommand": "${PACKAGE_MANAGER:-npm} install"
 }
+

@@ -20,14 +20,14 @@ Um template robusto e moderno de [Next.js](https://nextjs.org) configurado com a
 
 Antes de começar, certifique-se de ter instalado:
 
-- **Node.js** >= 18.x ([Download](https://nodejs.org/))
-- **npm**, **yarn**, **pnpm** ou **bun** como gerenciador de pacotes
+- **Node.js** >= 20.9 ([Download](https://nodejs.org/))
+- **pnpm** como gerenciador de pacotes
 
 Verifique a instalação:
 
 ```bash
 node --version
-npm --version
+pnpm --version
 ```
 
 ---
@@ -37,20 +37,16 @@ npm --version
 1. **Clone ou faça download do repositório**
 
 ```bash
-git clone https://github.com/gshelldev/nextjs-template-with-devcontainer.git
-cd nextjs-template-with-devcontainer
+git clone https://github.com/GShellDev/nextjs-codespaces-template.git
+cd nextjs-codespaces-template
 ```
 
 2. **Instale as dependências**
 
 ```bash
-npm install
-# ou
 pnpm install
-# ou
-yarn install
-# ou
-bun install
+# Para outros gerenciadores, pode ser necessário atualizar e versionar
+# uma lockfile compatível antes de compartilhar o template.
 ```
 
 ---
@@ -74,7 +70,7 @@ O projeto inclui configuração `.devcontainer` para usar com VSCode:
 1. Abra a pasta do projeto no VSCode
 2. Pressione `F1` e execute o comando: `Dev Containers: Reopen in Container`
 3. VSCode vai construir e iniciar o container automaticamente
-4. Assim que pronto, execute: `npm run dev`
+4. Assim que pronto, execute: `pnpm dev`
 
 > **💡 Benefício:** Ambiente completamente isolado com todas as dependências pré-instaladas
 > **⚠️ Configure o Git:** O Devcontainer é um ambiente isolado e não herda suas configurações locais (nome, email, etc.). Saiba como configurar o git [aqui](###⚙️_Configuração_do_Git).
@@ -89,7 +85,7 @@ Execute o projeto diretamente no navegador usando GitHub Codespaces:
 2. Vá para a aba `Codespaces`
 3. Clique em `Create codespace on main`
 4. Espere o Codespace ser inicializado
-5. No terminal integrado, execute: `npm run dev`
+5. No terminal integrado, execute: `pnpm dev`
 6. Clique no botão de `Ports` e abra a porta `3000` para visualizar a aplicação
 
 **Configuração automática:**
@@ -122,13 +118,7 @@ git config --global user.email "seu@email.com"
 Inicie o servidor de desenvolvimento:
 
 ```bash
-npm run dev
-# ou
 pnpm dev
-# ou
-yarn dev
-# ou
-bun dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000) no seu navegador para ver o resultado.
@@ -140,8 +130,8 @@ Abra [http://localhost:3000](http://localhost:3000) no seu navegador para ver o 
 Para compilar e testar em ambiente de produção:
 
 ```bash
-npm run build
-npm run start
+pnpm build
+pnpm start
 ```
 
 ---
@@ -168,10 +158,12 @@ src/
 
 | Comando         | Descrição                                        |
 | --------------- | ------------------------------------------------ |
-| `npm run dev`   | Inicia servidor de desenvolvimento na porta 3000 |
-| `npm run build` | Compila para produção                            |
-| `npm run start` | Inicia servidor de produção                      |
-| `npm run lint`  | Executa análise de código com ESLint             |
+| `pnpm dev`       | Inicia servidor de desenvolvimento na porta 3000 |
+| `pnpm build`     | Compila para produção                            |
+| `pnpm start`     | Inicia servidor de produção                      |
+| `pnpm lint`      | Executa análise de código com ESLint               |
+| `pnpm typecheck` | Executa a verificação de tipos do TypeScript       |
+| `pnpm check`     | Executa lint e verificação de tipos               |
 
 ---
 
@@ -179,7 +171,7 @@ src/
 
 | Tecnologia                                   | Versão | Propósito       |
 | -------------------------------------------- | ------ | --------------- |
-| [Next.js](https://nextjs.org)                | 16.1.6 | Framework React |
+| [Next.js](https://nextjs.org)                | 16.2.3 | Framework React |
 | [React](https://react.dev)                   | 19.2.3 | Biblioteca UI   |
 | [TypeScript](https://www.typescriptlang.org) | 5.x    | Type safety     |
 | [Tailwind CSS](https://tailwindcss.com)      | 4.x    | Styling         |
@@ -206,7 +198,7 @@ O projeto está configurado com `tsconfig.json`. Ajuste conforme necessário:
 
 ### Tailwind CSS
 
-O Tailwind está configurado em `postcss.config.mjs` e `tailwindcss`. Customize o tema editando a configuração do Tailwind.
+O Tailwind CSS está integrado pelo plugin `@tailwindcss/postcss` e pelas diretivas de `src/app/globals.css`. Customize o tema e as variáveis nesse arquivo.
 
 ### ESLint
 
@@ -268,9 +260,9 @@ Este projeto está licenciado sob a MIT License - veja o arquivo [`LICENSE`](LIC
 
 Se encontrar problemas ou tiver dúvidas:
 
-- Abra uma [Issue](https://github.com/gshelldev/nextjs-template-with-devcontainer/issues)
+- Abra uma [Issue](https://github.com/GShellDev/nextjs-codespaces-template/issues)
 - Consulte a [documentação do Next.js](https://nextjs.org/docs)
-- Verifique as [perguntas frequentes](https://github.com/gshelldev/nextjs-template-with-devcontainer/discussions)
+- Verifique as [perguntas frequentes](https://github.com/GShellDev/nextjs-codespaces-template/discussions)
 
 ---
 

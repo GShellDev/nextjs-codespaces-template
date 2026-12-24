@@ -1,13 +1,13 @@
 {
-  "name": "next-template",
+  "name": "nextjs-codespaces-template",
   "version": "0.1.0",
   "description": "Um template robusto e moderno de Next.js configurado com melhores práticas, TypeScript, Tailwind CSS e ESLint",
   "author": "GShellDev <contact-me@gshelldev.com> (https://github.com/GShellDev)",
   "license": "MIT",
-  "homepage": "https://github.com/GShellDev/next-template",
+  "homepage": "https://github.com/GShellDev/nextjs-codespaces-template",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GShellDev/next-template.git"
+    "url": "https://github.com/GShellDev/nextjs-codespaces-template.git"
   },
   "keywords": [
     "nextjs",
@@ -23,8 +23,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm lint && pnpm typecheck",
     "prepare": "husky",
     "lint-staged": "lint-staged"
+  },
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=10"
   },
   "dependencies": {
     "next": "16.2.3",
@@ -40,7 +46,7 @@
     "@types/react-dom": "^19",
     "clsx": "^2.1.1",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.2.3",
     "husky": "^9.1.7",
     "lint-staged": "^15.4.3",
     "tailwind-merge": "^3.5.0",

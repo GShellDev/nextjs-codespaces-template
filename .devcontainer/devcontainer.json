@@ -24,6 +24,7 @@
   "features": {
     "./features/vercel": {
       "version": "latest",
+      "packageManager": "pnpm",
       "installVercelCLI": true
     },
     "ghcr.io/devcontainers/features/node:1": {
@@ -104,6 +105,6 @@
     "welcomeMessage": "echo 'Welcome to your NextJS development container!'",
     "systemInfo": "neowofetch"
   },
-  "postStartCommand": "${PACKAGE_MANAGER:-npm} install"
+  "postStartCommand": "pnpm install --frozen-lockfile"
 }
 

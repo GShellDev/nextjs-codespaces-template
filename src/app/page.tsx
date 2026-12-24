@@ -51,7 +51,7 @@ export default function Home() {
           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             Comece editando{" "}
             <code className="font-medium text-zinc-950 dark:text-zinc-50">
-              app/page.tsx
+              src/app/page.tsx
             </code>
             . Este layout é compatível com{" "}
             <span className="font-medium text-zinc-950 dark:text-zinc-50">
